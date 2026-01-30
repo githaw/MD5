@@ -53,4 +53,5 @@ run: md5
 	adb shell /data/local/tmp/md5 r0ysue 
 
 meta-info: md5
-	file md5 
+	file md5
+	$(CC) --version
