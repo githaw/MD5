@@ -1,3 +1,6 @@
 *.dSYM
 md5
+md5_test
 *.o
+*.so
+*.dylib

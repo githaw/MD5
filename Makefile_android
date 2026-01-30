@@ -25,8 +25,8 @@ CFLAGS  := -Wall -O2
 LDFLAGS := 
 
 # 4. 项目结构
-TARGET  := hello_android
-SRC     := main.c
+TARGET  := md5
+SRC     := md5.c
 OBJ     := $(SRC:.c=.o)
 
 # 5. 编译规则
@@ -46,3 +46,12 @@ clean:
 	rm -f $(TARGET) $(OBJ)
 
 .PHONY: all clean info
+
+# r0ysue: 8e2b0b38f557578f578ef21b33e4df0d
+run: md5
+	adb push md5 /data/local/tmp
+	adb shell /data/local/tmp/md5 r0ysue 
+
+meta-info: md5
+	file md5
+	$(CC) --version
