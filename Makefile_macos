@@ -1,0 +1,32 @@
+
+CC ?= clang
+CFLAGS := -m64 -std=c99 -Wall -Wextra -Wpedantic
+LDFLAGS := 
+DEBUG_FLAGS := -g -O0 -fsanitize=address
+RELEASE_FLAGS := -O3
+
+config ?= debug
+ifeq ($(config),debug)
+	CFLAGS += $(DEBUG_FLAGS)
+else
+	CFLAGS += $(RELEASE_FLAGS)
+endif
+
+all: md5
+
+md5:
+	$(CC) md5.c $(CFLAGS) $(LDFLAGS) -o md5
+
+
+.PHONY: all md5
+
+
+clean:
+	rm -f md5
+
+# r0ysue: 8e2b0b38f557578f578ef21b33e4df0d
+run: md5
+	./md5 r0ysue 
+
+meta-info: md5
+	file md5 
